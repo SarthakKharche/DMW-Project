@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMW Dashboard | Social Media vs Productivity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="brand-wrap">
+        <p class="brand-tag">DMW Console</p>
+        <h2>DMW Project</h2>
+      </div>
+      <nav class="menu">
+        <button type="button" class="menu-item active" data-target="dashboardSection">Dashboard</button>
+        <button type="button" class="menu-item" data-target="addRecordSection">Add Record</button>
+        <button type="button" class="menu-item" data-target="analyticsSection">Analytics</button>
+        <button type="button" class="menu-item" data-target="miningSection">Mining Engine</button>
+        <button type="button" class="menu-item" data-target="warehouseSection">Data Warehouse</button>
+      </nav>
+      <div class="sidebar-stats">
+        <div class="mini-stat">
+          <span>Total Users</span>
+          <strong id="totalUsers">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Avg Sleep</span>
+          <strong id="avgSleep">0 hrs</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Risk Index</span>
+          <strong id="riskIndex">0%</strong>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section id="dashboardSection" class="content-section active">
+        <header class="topbar panel">
+          <div>
+            <p class="tag">Analytics Dashboard</p>
+            <h1>Social Media vs Productivity</h1>
+            <p class="subtitle">Monitor behavior trends and predict user productivity risk in real time.</p>
+          </div>
+          <p id="apiStatus" class="api-status">Model API: Checking...</p>
+        </header>
+
+        <section class="metrics-grid">
+          <article class="panel metric">
+            <h3>Avg Screen Time</h3>
+            <p id="avgScreen" class="metric-value">0 hrs</p>
+          </article>
+          <article class="panel metric">
+            <h3>Avg Notifications</h3>
+            <p id="avgNotifs" class="metric-value">0/day</p>
+          </article>
+          <article class="panel metric">
+            <h3>Peak Risk Zone</h3>
+            <p class="metric-value">Late Night</p>
+          </article>
+          <article class="panel metric">
+            <h3>Predominant Class</h3>
+            <p class="metric-value">Medium</p>
+          </article>
+        </section>
+
+        <section class="chart-grid">
+          <article class="panel">
+            <h3>Productivity Distribution</h3>
+            <div class="chart-box">
+              <canvas id="productivityChart"></canvas>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Screen Time vs Score</h3>
+            <div class="chart-box">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </article>
+          <article class="panel span-2">
+            <h3>Feature Influence</h3>
+            <div class="chart-box wide">
+              <canvas id="importanceChart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel predictor-panel">
+            <h3>Predict Productivity Level</h3>
+            <p class="muted">Model-backed when API is online, fallback mode when offline.</p>
+            <label class="endpoint-label">
+              Model Endpoint
+              <input type="text" id="apiEndpoint" value="http://127.0.0.1:5000" />
+            </label>
+            <form id="predictForm" class="predict-form">
+              <label>
+                Screen Time (hours/day)
+                <input type="number" id="screenInput" min="0" max="18" step="0.5" value="6" required />
+              </label>
+              <label>
+                Sleep Hours (hours/day)
+                <input type="number" id="sleepInput" min="0" max="12" step="0.5" value="7" required />
+              </label>
+              <label>
+                Notifications (count/day)
+                <input type="number" id="notifInput" min="0" max="400" step="1" value="85" required />
+              </label>
+              <button type="submit">Run Prediction</button>
+            </form>
+            <p id="predictionResult" class="prediction-output">Predicted Level: Medium</p>
+          </article>
+
+          <article class="panel">
+            <h3>Risk Gauges</h3>
+            <div class="gauge-grid">
+              <div class="gauge"><span>Screen Risk</span><strong>94/100</strong></div>
+              <div class="gauge"><span>Sleep Risk</span><strong>76/100</strong></div>
+              <div class="gauge"><span>Notif Risk</span><strong>92/100</strong></div>
+              <div class="gauge"><span>Burnout Risk</span><strong>88/100</strong></div>
+            </div>
+            <h3 class="insights-title">Key Insights</h3>
+            <ul class="insights-list">
+              <li>High notifications are strongly tied to low productivity predictions.</li>
+              <li>Users sleeping above 7 hours show higher consistency in score trends.</li>
+              <li>Screen time after 8 hours/day drives the highest risk segment.</li>
+            </ul>
+          </article>
+        </section>
+      </section>
+
+      <section id="addRecordSection" class="content-section">
+        <article class="panel section-panel add-record-shell">
+          <div class="section-header">
+            <div>
+              <p class="tag">Data Ingestion</p>
+              <h3>Add Social Media Record</h3>
+              <p class="subtitle">Insert a new user profile into the warehouse and evaluate its productivity severity.</p>
+            </div>
+            <p class="section-chip">Ready to ingest</p>
+          </div>
+
+          <div class="add-record-grid">
+            <form id="recordForm" class="record-form">
+              <div class="record-block">
+                <h4>User Details</h4>
+                <div class="record-fields two-col">
+                  <label>
+                    Age
+                    <input type="number" name="age" min="10" max="80" value="32" />
+                  </label>
+                  <label>
+                    Gender
+                    <select name="gender">
+                      <option>Male</option>
+                      <option>Female</option>
+                    </select>
+                  </label>
+                  <label>
+                    Job Type
+                    <select name="job_type">
+                      <option>Student</option>
+                      <option>IT</option>
+                      <option>Finance</option>
+                      <option>Education</option>
+                      <option>Health</option>
+                      <option>Unemployed</option>
+                    </select>
+                  </label>
+                  <label>
+                    Social Platform
+                    <select name="social_platform_preference">
+                      <option>Instagram</option>
+                      <option>Facebook</option>
+                      <option>TikTok</option>
+                      <option>Twitter</option>
+                      <option>Telegram</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="record-block">
+                <h4>Behavior Details</h4>
+                <div class="record-fields three-col">
+                  <label>
+                    Daily Social Time
+                    <input type="number" name="daily_social_media_time" step="0.1" value="4.2" />
+                  </label>
+                  <label>
+                    Notifications
+                    <input type="number" name="number_of_notifications" value="61" />
+                  </label>
+                  <label>
+                    Work Hours
+                    <input type="number" name="work_hours_per_day" step="0.1" value="6.8" />
+                  </label>
+                  <label>
+                    Stress Level
+                    <input type="number" name="stress_level" step="0.1" value="4.0" />
+                  </label>
+                  <label>
+                    Sleep Hours
+                    <input type="number" name="sleep_hours" step="0.1" value="5.1" />
+                  </label>
+                  <label>
+                    Screen Before Sleep
+                    <input type="number" name="screen_time_before_sleep" step="0.1" value="0.4" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="record-block">
+                <h4>Time Details</h4>
+                <div class="record-fields two-col">
+                  <label>
+                    Breaks During Work
+                    <input type="number" name="breaks_during_work" value="8" />
+                  </label>
+                  <label>
+                    Weekly Offline Hours
+                    <input type="number" name="weekly_offline_hours" step="0.1" value="21.9" />
+                  </label>
+                  <label>
+                    Coffee Consumption
+                    <input type="number" name="coffee_consumption_per_day" value="4" />
+                  </label>
+                  <label>
+                    Job Satisfaction
+                    <input type="number" name="job_satisfaction_score" step="0.1" value="6.3" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="record-actions">
+                <button type="button" class="secondary-btn">Preview</button>
+                <button type="button" id="addWarehouseBtn" class="primary-btn">Add to Warehouse</button>
+              </div>
+              <p id="recordStatus" class="record-status">Ready to add a record.</p>
+            </form>
+
+            <aside class="record-rail">
+              <article class="panel rail-card">
+                <h4>Warehouse Schema</h4>
+                <div class="schema-list">
+                  <span>age</span>
+                  <span>gender</span>
+                  <span>job_type</span>
+                  <span>daily_social_media_time</span>
+                  <span>number_of_notifications</span>
+                  <span>work_hours_per_day</span>
+                  <span>sleep_hours</span>
+                  <span>stress_level</span>
+                  <span>job_satisfaction_score</span>
+                </div>
+              </article>
+
+              <article class="panel rail-card">
+                <h4>Severity Scale</h4>
+                <ul class="severity-list">
+                  <li><span>Low</span><strong>High focus, balanced habits</strong></li>
+                  <li><span>Medium</span><strong>Moderate notifications, stable sleep</strong></li>
+                  <li><span>High</span><strong>Long screen time, low sleep, high stress</strong></li>
+                </ul>
+              </article>
+
+              <article class="panel rail-card danger-card">
+                <h4>Danger Zone</h4>
+                <p>Flag records where social time exceeds 8 hrs, sleep drops below 5.5 hrs, and notifications rise above 120.</p>
+                <button type="button" class="danger-btn">Clear All Data</button>
+              </article>
+            </aside>
+          </div>
+        </article>
+      </section>
+
+      <section id="analyticsSection" class="content-section">
+        <article class="panel section-panel analytics-shell">
+          <div class="section-header analytics-header">
+            <div>
+              <p class="tag">Analytics</p>
+              <h3>Behavior Pattern Analysis</h3>
+              <p class="subtitle">Drill-down across usage, platform preference, temporal patterns, and risk hotspots.</p>
+            </div>
+          </div>
+
+          <div class="filters-row">
+            <label>
+              Filter by Area
+              <select id="analyticsAreaFilter">
+                <option>All</option>
+                <option>Education</option>
+                <option>IT</option>
+                <option>Finance</option>
+                <option>Student</option>
+                <option>Unemployed</option>
+                <option>Health</option>
+              </select>
+            </label>
+            <label>
+              Filter by Productivity Type
+              <select id="analyticsProductivityFilter">
+                <option>All</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </label>
+            <label>
+              Filter by Month
+              <select id="analyticsMonthFilter">
+                <option>All</option>
+                <option>January</option>
+                <option>February</option>
+                <option>March</option>
+                <option>April</option>
+                <option>May</option>
+                <option>June</option>
+                <option>July</option>
+                <option>August</option>
+                <option>September</option>
+                <option>October</option>
+                <option>November</option>
+                <option>December</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="section-cards analytics-metrics">
+            <div class="info-card">
+              <span>High Productivity</span>
+              <strong>31.8%</strong>
+            </div>
+            <div class="info-card">
+              <span>Average Sleep</span>
+              <strong>6.5 hrs</strong>
+            </div>
+            <div class="info-card">
+              <span>Top Platform</span>
+              <strong>TikTok</strong>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <article class="panel inset-panel">
+              <h3>Area & Type Analysis</h3>
+              <div class="chart-box small">
+                <canvas id="analyticsAreaChart"></canvas>
+              </div>
+            </article>
+            <article class="panel inset-panel">
+              <h3>Platform Distribution</h3>
+              <div class="chart-box small">
+                <canvas id="analyticsPlatformChart"></canvas>
+              </div>
+            </article>
+            <article class="panel inset-panel">
+              <h3>Temporal Patterns</h3>
+              <div class="chart-box small">
+                <canvas id="analyticsTemporalChart"></canvas>
+              </div>
+            </article>
+            <article class="panel inset-panel">
+              <h3>Violations by Day of Week</h3>
+              <div class="chart-box small">
+                <canvas id="analyticsDayChart"></canvas>
+              </div>
+            </article>
+            <article class="panel inset-panel span-2">
+              <h3>Monthly Productivity Trend</h3>
+              <div class="chart-box wide">
+                <canvas id="analyticsMonthlyChart"></canvas>
+              </div>
+            </article>
+            <article class="panel inset-panel span-2">
+              <h3>Behavior Correlation Heatmap</h3>
+              <div class="heatmap-wrap" id="analyticsHeatmap"></div>
+            </article>
+          </div>
+
+          <div class="table-wrap analytics-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Top Segment</th>
+                  <th>Record Count</th>
+                  <th>Avg Productivity</th>
+                  <th>Risk Tier</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Education</td>
+                  <td>5055</td>
+                  <td>5.6</td>
+                  <td>Medium</td>
+                </tr>
+                <tr>
+                  <td>IT</td>
+                  <td>5026</td>
+                  <td>5.8</td>
+                  <td>Medium</td>
+                </tr>
+                <tr>
+                  <td>Unemployed</td>
+                  <td>4958</td>
+                  <td>4.9</td>
+                  <td>High</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="miningSection" class="content-section">
+        <article class="panel section-panel mining-shell">
+          <div class="section-header">
+            <div>
+              <p class="tag">Mining Engine</p>
+              <h3>K-Means Clustering - Job Type Risk Zones</h3>
+              <p class="subtitle">Cluster job cohorts by dataset volume, screen behavior, and productivity to classify digital risk.</p>
+            </div>
+          </div>
+
+          <div class="mining-top-grid">
+            <article class="panel inset-panel mining-parameters">
+              <h4>Parameters</h4>
+              <label for="miningClusterCount">Number of Clusters (k)</label>
+              <div class="slider-row">
+                <input type="range" id="miningClusterCount" min="3" max="10" step="1" value="8" />
+                <span id="miningClusterValue">8</span>
+              </div>
+              <button type="button" id="runClusteringBtn" class="primary-btn">Run K-Means Clustering</button>
+            </article>
+
+            <article class="panel inset-panel mining-how">
+              <h4>How it works</h4>
+              <ol>
+                <li>Scale and preprocess behavioral features from warehouse records.</li>
+                <li>Run K-Means over job cohort size and average productivity score.</li>
+                <li>Compute job-type centroids with stress and notification impact.</li>
+                <li>Generate per-job gauges and table-based digital risk classification.</li>
+              </ol>
+            </article>
+          </div>
+
+          <article class="panel inset-panel">
+            <h4>Cluster Visualization</h4>
+            <div class="chart-box wide mining-cluster-box">
+              <canvas id="miningClusterChart"></canvas>
+            </div>
+          </article>
+
+          <article class="panel inset-panel">
+            <h4>Job-Type Risk Classification</h4>
+            <div class="table-wrap mining-table-wrap">
+              <table class="mining-table">
+                <thead>
+                  <tr>
+                    <th>Job Type</th>
+                    <th>Records</th>
+                    <th>Avg Productivity</th>
+                    <th>Avg Screen Time</th>
+                    <th>Avg Notifications</th>
+                    <th>Risk Level</th>
+                  </tr>
+                </thead>
+                <tbody id="miningRiskTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel inset-panel">
+            <h4>Per-Job Risk Gauges</h4>
+            <div id="miningGaugeGrid" class="mining-gauge-grid"></div>
+          </article>
+        </article>
+      </section>
+
+      <section id="warehouseSection" class="content-section">
+        <article class="panel section-panel warehouse-shell">
+          <div class="section-header warehouse-header">
+            <div>
+              <p class="tag">Data Warehouse</p>
+              <h3>Star Schema Monitoring Layer</h3>
+              <p class="subtitle">Fact and dimension modeling for social media behavior, productivity scoring, and OLAP-ready reporting.</p>
+            </div>
+            <div class="warehouse-badges">
+              <span class="warehouse-badge">5 Dimensions</span>
+              <span class="warehouse-badge">1 Fact Table</span>
+              <span class="warehouse-badge">30k Rows</span>
+            </div>
+          </div>
+
+          <section class="warehouse-schema-block">
+            <div class="warehouse-block-title">
+              <span class="warehouse-dot"></span>
+              <h4>Star Schema</h4>
+            </div>
+
+            <div class="warehouse-schema-grid">
+              <article class="warehouse-node warehouse-dimension">
+                <p class="warehouse-node-label">DIM_USER</p>
+                <ul>
+                  <li>user_id</li>
+                  <li>age</li>
+                  <li>gender</li>
+                  <li>job_type</li>
+                  <li>platform_preference</li>
+                </ul>
+              </article>
+
+              <article class="warehouse-node warehouse-fact">
+                <p class="warehouse-node-label">FACT_PRODUCTIVITY</p>
+                <ul>
+                  <li>user_id (FK)</li>
+                  <li>time_id (FK)</li>
+                  <li>wellbeing_id (FK)</li>
+                  <li>engagement_id (FK)</li>
+                  <li>daily_social_media_time</li>
+                  <li>notifications</li>
+                  <li>actual_productivity_score</li>
+                </ul>
+              </article>
+
+              <div class="warehouse-dim-stack">
+                <article class="warehouse-node warehouse-dimension small">
+                  <p class="warehouse-node-label">DIM_TIME</p>
+                  <ul>
+                    <li>time_id</li>
+                    <li>day_name</li>
+                    <li>month_name</li>
+                    <li>week_no</li>
+                  </ul>
+                </article>
+                <article class="warehouse-node warehouse-dimension small">
+                  <p class="warehouse-node-label">DIM_WELLBEING</p>
+                  <ul>
+                    <li>wellbeing_id</li>
+                    <li>sleep_hours</li>
+                    <li>stress_level</li>
+                    <li>burnout_days</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="warehouse-detail-grid">
+            <article class="warehouse-card warehouse-card-wide">
+              <div class="warehouse-block-title">
+                <span class="warehouse-line"></span>
+                <h4>Fact Table Snapshot</h4>
+              </div>
+              <div class="table-wrap warehouse-table-wrap">
+                <table class="warehouse-table">
+                  <thead>
+                    <tr>
+                      <th>User ID</th>
+                      <th>Job Type</th>
+                      <th>Platform</th>
+                      <th>Load Timestamp</th>
+                      <th>Day</th>
+                      <th>Month</th>
+                      <th>Screen Time</th>
+                      <th>Sleep</th>
+                      <th>Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="warehouseFactTableBody">
+                    <tr>
+                      <td>U17892</td>
+                      <td>Student</td>
+                      <td>Instagram</td>
+                      <td>2026-04-22 08:10</td>
+                      <td>Tuesday</td>
+                      <td>April</td>
+                      <td>7.8 hrs</td>
+                      <td>5.6 hrs</td>
+                      <td>41.2</td>
+                    </tr>
+                    <tr>
+                      <td>U17893</td>
+                      <td>IT</td>
+                      <td>Telegram</td>
+                      <td>2026-04-22 08:15</td>
+                      <td>Tuesday</td>
+                      <td>April</td>
+                      <td>4.2 hrs</td>
+                      <td>6.9 hrs</td>
+                      <td>68.5</td>
+                    </tr>
+                    <tr>
+                      <td>U17894</td>
+                      <td>Finance</td>
+                      <td>Twitter</td>
+                      <td>2026-04-22 08:19</td>
+                      <td>Tuesday</td>
+                      <td>April</td>
+                      <td>6.1 hrs</td>
+                      <td>6.2 hrs</td>
+                      <td>55.7</td>
+                    </tr>
+                    <tr>
+                      <td>U17895</td>
+                      <td>Education</td>
+                      <td>Facebook</td>
+                      <td>2026-04-22 08:23</td>
+                      <td>Tuesday</td>
+                      <td>April</td>
+                      <td>3.7 hrs</td>
+                      <td>7.4 hrs</td>
+                      <td>76.9</td>
+                    </tr>
+                    <tr>
+                      <td>U17896</td>
+                      <td>Health</td>
+                      <td>TikTok</td>
+                      <td>2026-04-22 08:31</td>
+                      <td>Tuesday</td>
+                      <td>April</td>
+                      <td>5.9 hrs</td>
+                      <td>5.8 hrs</td>
+                      <td>52.4</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="warehouse-card">
+              <div class="warehouse-block-title">
+                <span class="warehouse-line"></span>
+                <h4>Dimension Tables</h4>
+              </div>
+              <div class="warehouse-dimension-list">
+                <div>
+                  <span>DIM_USER</span>
+                  <strong>demographic and job profile</strong>
+                </div>
+                <div>
+                  <span>DIM_TIME</span>
+                  <strong>day, week, month hierarchy</strong>
+                </div>
+                <div>
+                  <span>DIM_WELLBEING</span>
+                  <strong>sleep, stress, burnout measures</strong>
+                </div>
+                <div>
+                  <span>DIM_ENGAGEMENT</span>
+                  <strong>notifications and social usage</strong>
+                </div>
+                <div>
+                  <span>DIM_PLATFORM</span>
+                  <strong>preferred social platform</strong>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="warehouse-olap-grid">
+            <article class="warehouse-card">
+              <div class="warehouse-block-title">
+                <span class="warehouse-line"></span>
+                <h4>OLAP Aggregation by Job Type</h4>
+              </div>
+              <div class="table-wrap warehouse-mini-table-wrap">
+                <table class="warehouse-table compact">
+                  <thead>
+                    <tr>
+                      <th>Job Type</th>
+                      <th>Rows</th>
+                      <th>Avg Score</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Education</td><td>5055</td><td>62.4</td></tr>
+                    <tr><td>IT</td><td>5026</td><td>61.1</td></tr>
+                    <tr><td>Finance</td><td>5017</td><td>58.8</td></tr>
+                    <tr><td>Student</td><td>5012</td><td>54.7</td></tr>
+                    <tr><td>Unemployed</td><td>4958</td><td>49.1</td></tr>
+                    <tr><td>Health</td><td>4932</td><td>57.3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="warehouse-card">
+              <div class="warehouse-block-title">
+                <span class="warehouse-line"></span>
+                <h4>OLAP Aggregation by Severity</h4>
+              </div>
+              <div class="table-wrap warehouse-mini-table-wrap">
+                <table class="warehouse-table compact">
+                  <thead>
+                    <tr>
+                      <th>Severity Band</th>
+                      <th>Users</th>
+                      <th>Avg Notifications</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>High Risk</td><td>9468</td><td>88</td></tr>
+                    <tr><td>Medium Risk</td><td>10996</td><td>61</td></tr>
+                    <tr><td>Low Risk</td><td>9536</td><td>34</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <section class="section-chart-grid warehouse-chart-grid">
+            <article class="panel inset-panel warehouse-chart-card">
+              <h3>Pipeline Health Timeline</h3>
+              <div class="chart-box small">
+                <canvas id="warehouseJobsChart"></canvas>
+              </div>
+            </article>
+            <article class="panel inset-panel warehouse-chart-card">
+              <h3>Latency by Pipeline</h3>
+              <div class="chart-box small">
+                <canvas id="warehouseLatencyChart"></canvas>
+              </div>
+            </article>
+          </section>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

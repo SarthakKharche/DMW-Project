@@ -1,0 +1,56 @@
+{
+  "rows": 30000,
+  "job_counts": {
+    "Education": 5055,
+    "IT": 5026,
+    "Finance": 5017,
+    "Student": 5012,
+    "Unemployed": 4958,
+    "Health": 4932
+  },
+  "platform_counts": {
+    "TikTok": 6096,
+    "Telegram": 6013,
+    "Instagram": 6006,
+    "Twitter": 5964,
+    "Facebook": 5921
+  },
+  "focus_counts": {
+    "false": 20979,
+    "true": 9021
+  },
+  "wellbeing_counts": {
+    "false": 22602,
+    "true": 7398
+  },
+  "productivity_counts": {
+    "Medium": 10996,
+    "High": 9536,
+    "Low": 9468
+  },
+  "completeness": {
+    "daily_social_media_time": 90.8,
+    "perceived_productivity_score": 94.6,
+    "actual_productivity_score": 92.1,
+    "stress_level": 93.7,
+    "sleep_hours": 91.3,
+    "screen_time_before_sleep": 92.6,
+    "job_satisfaction_score": 90.9
+  },
+  "means": {
+    "screen_time": 3.11,
+    "notifications": 59.96,
+    "work_hours": 6.99,
+    "sleep_hours": 6.5,
+    "stress": 5.51,
+    "burnout_days": 15.56
+  },
+  "top_jobs": {
+    "Education": 5055,
+    "IT": 5026,
+    "Finance": 5017,
+    "Student": 5012,
+    "Unemployed": 4958,
+    "Health": 4932
+  }
+}

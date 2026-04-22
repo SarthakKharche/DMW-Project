@@ -1,0 +1,6 @@
+.venv/
+.venv312/
+__pycache__/
+*.pyc
+flask.out.log
+flask.err.log
